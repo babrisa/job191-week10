@@ -1,0 +1,11 @@
+True  want=positive got=positive 2.18s tok=52+2  This product totally changed my morning routine!
+True  want=negative got=negative 0.18s tok=54+2  Arrived broken and support never answered my emails.
+True  want=neutral  got=neutral  0.19s tok=56+2  It's a phone case. It fits the phone.
+True  want=positive got=positive 0.17s tok=56+2  Absolutely love it, bought a second one for my sister.
+True  want=negative got=negative 0.19s tok=56+2  Worst purchase this year, the battery died in two days.
+True  want=neutral  got=neutral  0.18s tok=51+2  Delivery was on Tuesday as scheduled.
+True  want=positive got=positive 0.19s tok=57+2  Not bad at all, better than I expected for the price.
+True  want=negative got=negative 0.20s tok=56+2  I wanted to like it, but the app keeps crashing.
+True  want=neutral  got=neutral  0.22s tok=56+2  The box contains the device, a cable and a manual.
+True  want=positive got=positive 0.23s tok=56+2  Five stars, setup took two minutes and it just works.
+accuracy 10/10 on ollama_chat/gemma3:4b

@@ -1,0 +1,31 @@
+run,task,model,latency_s,prompt_tokens,completion_tokens,cost_usd_actual,cost_usd_projected,projected_as,correct,fell_back,output
+routed,easy,ollama_chat/gemma3:4b,0.156,29,2,0.0,1.5e-05,gpt-4.1-mini,True,False,Positive
+baseline,easy,ollama_chat/gemma3:12b,4.98,29,2,0.0,7.4e-05,gpt-4.1,True,False,Positive
+routed,easy,ollama_chat/gemma3:4b,2.137,31,2,0.0,1.6e-05,gpt-4.1-mini,True,False,Negative
+baseline,easy,ollama_chat/gemma3:12b,4.188,31,2,0.0,7.8e-05,gpt-4.1,True,False,Negative
+routed,easy,ollama_chat/gemma3:4b,2.165,33,2,0.0,1.6e-05,gpt-4.1-mini,False,False,Positive
+baseline,easy,ollama_chat/gemma3:12b,3.61,33,2,0.0,8.2e-05,gpt-4.1,True,False,Neutral
+routed,easy,ollama_chat/gemma3:4b,2.165,33,2,0.0,1.6e-05,gpt-4.1-mini,True,False,Positive
+baseline,easy,ollama_chat/gemma3:12b,4.207,33,2,0.0,8.2e-05,gpt-4.1,True,False,Positive
+routed,easy,ollama_chat/gemma3:4b,2.157,33,2,0.0,1.6e-05,gpt-4.1-mini,True,False,Negative
+baseline,easy,ollama_chat/gemma3:12b,3.662,33,2,0.0,8.2e-05,gpt-4.1,True,False,Negative
+routed,easy,ollama_chat/gemma3:4b,2.162,28,2,0.0,1.4e-05,gpt-4.1-mini,False,False,Positive
+baseline,easy,ollama_chat/gemma3:12b,3.65,28,2,0.0,7.2e-05,gpt-4.1,False,False,Positive
+routed,easy,ollama_chat/gemma3:4b,1.873,34,2,0.0,1.7e-05,gpt-4.1-mini,True,False,Positive
+baseline,easy,ollama_chat/gemma3:12b,3.909,34,2,0.0,8.4e-05,gpt-4.1,True,False,Positive
+routed,easy,ollama_chat/gemma3:4b,2.163,33,2,0.0,1.6e-05,gpt-4.1-mini,True,False,Negative
+baseline,easy,ollama_chat/gemma3:12b,3.645,33,2,0.0,8.2e-05,gpt-4.1,True,False,Negative
+routed,easy,ollama_chat/gemma3:4b,1.869,33,2,0.0,1.6e-05,gpt-4.1-mini,False,False,Positive
+baseline,easy,ollama_chat/gemma3:12b,3.599,33,2,0.0,8.2e-05,gpt-4.1,True,False,Neutral
+routed,easy,ollama_chat/gemma3:4b,1.846,33,2,0.0,1.6e-05,gpt-4.1-mini,True,False,Positive
+baseline,easy,ollama_chat/gemma3:12b,3.632,33,2,0.0,8.2e-05,gpt-4.1,True,False,Positive
+routed,hard,ollama_chat/gemma3:12b,36.666,42,559,0.0,0.004556,gpt-4.1,True,False,"```python def avg(xs):   """"""   Calculates the average of a list of numbers.    Args:     xs: A list of numbers.    Returns:     The average of the numbers in th"
+routed,hard,ollama_chat/gemma3:12b,102.339,44,750,0.0,0.006088,gpt-4.1,True,False,The bug in this code lies in the use of a mutable default argument (`items=[]`).  Here's a breakdown of the problem and a fix:  **The Problem: Mutable Default A
+routed,hard,ollama_chat/llama3.1:8b,29.796,43,366,0.0,0.003014,gpt-4.1,True,True,**Bug Explanation**  The bug in this code is that it's modifying the list `xs` while iterating over it. This can lead to unpredictable behavior and potentially 
+routed,hard,ollama_chat/gemma3:12b,26.899,39,190,0.0,0.001598,gpt-4.1,True,False,"The bug in the code is that it incorrectly checks for even numbers. The modulo operator (`%`) returns the remainder of a division.  For an even number, the rema"
+routed,hard,ollama_chat/gemma3:12b,64.241,42,515,0.0,0.004204,gpt-4.1,True,False,"The bug in this code is that the file is opened but never actually read within the `with open(...)` block. The `pass` statement does nothing, so the file object"
+routed,hard,ollama_chat/gemma3:12b,64.819,42,526,0.0,0.004292,gpt-4.1,True,False,The bug in the code is that it's **overwriting** the `total` variable in each iteration of the loop instead of **adding** the `price` to it.  It's assigning the
+routed,hard,ollama_chat/gemma3:12b,25.82,46,197,0.0,0.001668,gpt-4.1,True,False,The bug in this code is that it doesn't handle the case where `user.age` is exactly 18.  The condition `user.age > 18` is *strictly* greater than 18.  A user wh
+routed,hard,ollama_chat/gemma3:12b,78.54,36,624,0.0,0.005064,gpt-4.1,True,False,The bug in the code `def last(xs): return xs[len(xs)]` is that it attempts to access an index that is out of bounds for the list `xs`.  **Explanation:**  * **Li
+routed,hard,ollama_chat/llama3.1:8b,16.438,34,184,0.0,0.00154,gpt-4.1,True,True,"The bug in this code is that `json.loads()` expects a string as input, but `open('cfg.json')` returns a file object.   Here's the corrected code:  ```python imp"
+routed,hard,ollama_chat/gemma3:12b,82.006,39,583,0.0,0.004742,gpt-4.1,True,False,**The Bug:**  The code attempts to concatenate a string (`x = '5'`) with an integer (`y = 3`).  Python doesn't allow direct concatenation of strings and integer

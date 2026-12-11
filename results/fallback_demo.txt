@@ -1,0 +1,4 @@
+primary model does not exist: requested=ollama_chat/does-not-exist:1b answered_by=ollama_chat/llama3.1:8b fell_back=True total=0.31s output='Positive.'
+  primary error: ollama_chat/does-not-exist:1b: NotFoundError: litellm.NotFoundError: Ollama_chatException - {"error":"model 'does-not-exist:1b' not found"}
+primary times out (1 ms): requested=ollama_chat/gemma3:12b answered_by=ollama_chat/llama3.1:8b fell_back=True total=1.02s output='Positive.'
+  primary error: ollama_chat/gemma3:12b: Timeout: litellm.Timeout: Ollama_chatException - litellm.Timeout: Connection timed out after 0.001 seconds.
