@@ -8,7 +8,7 @@ Runs:
   fallback 2 forced failures (missing model, 1 ms timeout) -> FALLBACK_MODEL
 
 Quality is scored automatically: sentiment against a label; bug explanations by whether
-the answer names the actual bug (keyword check — I also read them, see writeup).
+the answer names the actual bug (keyword check; excerpts spot-checked, see writeup).
 Local Ollama cost is $0. To make the policy comparable to hosted APIs, each call's measured
 token counts are also priced at LiteLLM's bundled list prices for a hosted pair
 (PROJ_CHEAP / PROJ_STRONG).

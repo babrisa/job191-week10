@@ -39,8 +39,10 @@ added a test for it.
 
 Each model was warmed up once first (not counted). Temperature 0. Quality was scored
 automatically: sentiment against a hand label (10 inputs: 4 positive, 3 negative,
-3 neutral); bug explanations by a keyword check for the actual bug. I also read the bug
-explanations: all 10 correctly identify the bug.
+3 neutral); bug explanations by a keyword check for the actual bug (so "10/10" is a
+keyword score, not a graded review). I spot-checked the saved excerpts (first 160 chars
+in `runs.csv`): 9 of 10 visibly name the right bug; the `avg` one starts with a code block,
+so the excerpt alone doesn't show it — only the keyword check does.
 
 | Route | Model | n | Correct | Mean latency | p50 | Max | Avg tokens in/out | Actual cost | Projected hosted cost / request |
 |---|---|---|---|---|---|---|---|---|---|
@@ -71,7 +73,7 @@ so it needs a fresh held-out set before I'd trust 10/10.
 
 **Policy**
 1. **Sentiment (easy) → small model** (`gemma3:4b` locally / `gpt-4.1-mini` hosted), with the explicit-neutral prompt. The answer is a single label, so the cheap route is checkable: if the reply isn't one of the three labels, escalate that one request to the strong model.
-2. **Bug explanation (hard) → strong model** (`gemma3:12b` / `gpt-4.1`). It was 10/10 and this task is where quality matters. Don't downgrade it to save money.
+2. **Bug explanation (hard) → strong model** (`gemma3:12b` / `gpt-4.1`). It passed 10/10 keyword checks and this task is where quality matters. Don't downgrade it to save money.
 3. **Fallback → a different model family** (`llama3.1:8b`), tried once, with its own full timeout. For hosted setups, the fallback should be on a different provider so one outage doesn't take down both.
 4. Log model, latency, tokens and cost on every call (the gateway already does). Re-run the benchmark whenever a model or prompt changes.
 
